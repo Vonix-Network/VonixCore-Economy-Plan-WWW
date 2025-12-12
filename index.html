@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMC5 Server Economy Plan | Vonix Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --border-color: #2a2a3a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --accent-cyan: #00d4ff;
+            --accent-pink: #ff00aa;
+            --accent-purple: #8b5cf6;
+            --accent-green: #00ff88;
+            --accent-orange: #ff8800;
+            --accent-yellow: #ffd700;
+            --gradient-primary: linear-gradient(135deg, #00d4ff, #ff00aa);
+            --gradient-text: linear-gradient(90deg, #00d4ff, #ff00aa);
+            --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.15);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: var(--bg-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-title {
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: var(--bg-card);
+            color: var(--accent-cyan);
+        }
+
+        /* Sections */
+        section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 1.5rem;
+            background: var(--gradient-primary);
+            border-radius: 4px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+            color: var(--accent-cyan);
+        }
+
+        h3 .tier {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Blockquotes */
+        blockquote {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 0, 170, 0.1));
+            border-left: 4px solid var(--accent-cyan);
+            padding: 1rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1rem 0;
+        }
+
+        blockquote p {
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        blockquote strong {
+            color: var(--accent-cyan);
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background: var(--bg-card);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            border-bottom: 2px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        td:first-child {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Category rows in tables */
+        tr.category td {
+            background: var(--bg-card);
+            color: var(--accent-purple);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Price styling */
+        .price-buy {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .price-sell {
+            color: var(--accent-orange);
+        }
+
+        .price-none {
+            color: var(--text-muted);
+        }
+
+        /* Lists */
+        ul,
+        ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        li strong {
+            color: var(--text-primary);
+        }
+
+        /* Cards Grid for Tiers */
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .tier-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .tier-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+            border-color: var(--accent-cyan);
+        }
+
+        .tier-card .name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .tier-card .time {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .tier-card .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tier-common .name {
+            color: #a0a0b0;
+        }
+
+        .tier-basic .name {
+            color: #00ff88;
+        }
+
+        .tier-mid .name {
+            color: #00d4ff;
+        }
+
+        .tier-high .name {
+            color: #8b5cf6;
+        }
+
+        .tier-endgame .name {
+            color: #ff8800;
+        }
+
+        .tier-legendary .name {
+            color: #ffd700;
+        }
+
+        /* Income Summary Cards */
+        .income-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .income-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .income-card .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(255, 0, 170, 0.2));
+        }
+
+        .income-card .details .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .income-card .details .value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        /* Horizontal Rule */
+        hr {
+            border: none;
+            height: 1px;
+            background: var(--border-color);
+            margin: 2rem 0;
+        }
+
+        /* Mod Section Headers */
+        .mod-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .mod-id {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        .footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-cyan);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 1.75rem;
+            }
+
+            section {
+                padding: 1.25rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            th,
+            td {
+                padding: 0.5rem;
+            }
+
+            .nav {
+                position: static;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            section {
+                break-inside: avoid;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <span class="badge">💰 Economy Guide</span>
+            <h1>BMC5 Server Economy Plan</h1>
+            <p class="subtitle">Comprehensive price ceilings balanced against VonixCore job payouts</p>
+        </header>
+
+        <nav class="nav">
+            <div class="nav-title">📑 Quick Navigation</div>
+            <div class="nav-links">
+                <a href="#philosophy">Philosophy</a>
+                <a href="#settings">Settings</a>
+                <a href="#jobs">Jobs</a>
+                <a href="#vanilla">Vanilla Items</a>
+                <a href="#modded">Modded Items</a>
+                <a href="#utility">Utility Items</a>
+                <a href="#extended">Extended Vanilla</a>
+                <a href="#summary">Summary</a>
+            </div>
+        </nav>
+
+        <section id="philosophy">
+            <h2>💡 Price Ceiling Philosophy</h2>
+
+            <blockquote>
+                <p><strong>Admin Shop = Price Ceiling (Maximum Baseline)</strong></p>
+                <p>The Admin Shop has <strong>unlimited stock</strong> with prices set as the <strong>absolute upper
+                        limit</strong> of the economy. This forces player-run chest shops to <strong>undercut</strong>
+                    Admin Shop prices to remain competitive, preventing player overpricing and economy inflation.</p>
+            </blockquote>
+
+            <h3>Income Sources</h3>
+            <div class="income-grid">
+                <div class="income-card">
+                    <div class="icon">📅</div>
+                    <div class="details">
+                        <div class="label">Daily Pay</div>
+                        <div class="value">$25</div>
+                    </div>
+                </div>
+                <div class="income-card">
+                    <div class="icon">🗳️</div>
+                    <div class="details">
+                        <div class="label">Vote Rewards</div>
+                        <div class="value">$10/vote</div>
+                    </div>
+                </div>
+                <div class="income-card">
+                    <div class="icon">⛏️</div>
+                    <div class="details">
+                        <div class="label">Jobs (Casual)</div>
+                        <div class="value">$30-50/hr</div>
+                    </div>
+                </div>
+                <div class="income-card">
+                    <div class="icon">💪</div>
+                    <div class="details">
+                        <div class="label">Jobs (Active)</div>
+                        <div class="value">$60-100/hr</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Pricing Tiers (Time-to-Earn)</h3>
+            <div class="tier-grid">
+                <div class="tier-card tier-common">
+                    <div class="name">Common</div>
+                    <div class="time">5-15 min</div>
+                    <div class="price">$2-10</div>
+                </div>
+                <div class="tier-card tier-basic">
+                    <div class="name">Basic</div>
+                    <div class="time">15-30 min</div>
+                    <div class="price">$10-25</div>
+                </div>
+                <div class="tier-card tier-mid">
+                    <div class="name">Mid-Tier</div>
+                    <div class="time">30-60 min</div>
+                    <div class="price">$25-60</div>
+                </div>
+                <div class="tier-card tier-high">
+                    <div class="name">High-Tier</div>
+                    <div class="time">1-3 hours</div>
+                    <div class="price">$60-200</div>
+                </div>
+                <div class="tier-card tier-endgame">
+                    <div class="name">End-Game</div>
+                    <div class="time">1+ days</div>
+                    <div class="price">$200-1000</div>
+                </div>
+                <div class="tier-card tier-legendary">
+                    <div class="name">Legendary</div>
+                    <div class="time">1+ weeks</div>
+                    <div class="price">$1000-5000</div>
+                </div>
+            </div>
+
+            <ul>
+                <li><strong>Buy Prices:</strong> Maximum a player should ever pay for an item</li>
+                <li><strong>Sell Prices:</strong> ~20% of buy price (money sink for excess items)</li>
+                <li><strong>Player Shops:</strong> Should price 10-50% below Admin Shop to attract buyers</li>
+            </ul>
+        </section>
+
+        <section id="settings">
+            <h2>⚙️ General Economy Settings</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Setting</th>
+                            <th>Value</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Currency Name</td>
+                            <td>Coins ($)</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Starting Balance</td>
+                            <td>$100</td>
+                            <td>VonixCore default</td>
+                        </tr>
+                        <tr>
+                            <td>Daily Pay</td>
+                            <td>$25</td>
+                            <td>~2 hours casual earnings</td>
+                        </tr>
+                        <tr>
+                            <td>Vote Reward</td>
+                            <td>$10 + Crate Key</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Death Penalty</td>
+                            <td>5% (max $500)</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Max Jobs</td>
+                            <td>3</td>
+                            <td>VonixCore default</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="jobs">
+            <h2>💼 Jobs & Payout Rates</h2>
+
+            <h3>⛏️ Miner</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Block</th>
+                            <th>Payout</th>
+                            <th>XP</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Stone</td>
+                            <td class="price-buy">$0.50</td>
+                            <td>1.0</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Deepslate</td>
+                            <td class="price-buy">$0.75</td>
+                            <td>1.25</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Coal Ore</td>
+                            <td class="price-buy">$2.00</td>
+                            <td>3.0</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Iron Ore</td>
+                            <td class="price-buy">$3.00</td>
+                            <td>5.0</td>
+                            <td>Deepslate: $4.00</td>
+                        </tr>
+                        <tr>
+                            <td>Gold Ore</td>
+                            <td class="price-buy">$5.00</td>
+                            <td>8.0</td>
+                            <td>Deepslate: $6.00</td>
+                        </tr>
+                        <tr>
+                            <td>Diamond Ore</td>
+                            <td class="price-buy">$10.00</td>
+                            <td>15.0</td>
+                            <td>Deepslate: $12.00</td>
+                        </tr>
+                        <tr>
+                            <td>Emerald Ore</td>
+                            <td class="price-buy">$12.00</td>
+                            <td>20.0</td>
+                            <td>Deepslate: $15.00</td>
+                        </tr>
+                        <tr>
+                            <td>Ancient Debris</td>
+                            <td class="price-buy">$20.00</td>
+                            <td>30.0</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><em>⚠️ Anti-exploit: Placing valuable ores gives NEGATIVE rewards</em></p>
+
+            <h3>🪓 Woodcutter</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Log Type</th>
+                            <th>Payout</th>
+                            <th>XP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Oak/Spruce/Birch</td>
+                            <td class="price-buy">$1.00</td>
+                            <td>2.0</td>
+                        </tr>
+                        <tr>
+                            <td>Jungle/Acacia/Dark Oak</td>
+                            <td class="price-buy">$1.50</td>
+                            <td>2.5</td>
+                        </tr>
+                        <tr>
+                            <td>Cherry/Mangrove</td>
+                            <td class="price-buy">$2.00</td>
+                            <td>3.0</td>
+                        </tr>
+                        <tr>
+                            <td>Crimson/Warped Stem</td>
+                            <td class="price-buy">$2.50</td>
+                            <td>4.0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🌾 Farmer</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Target</th>
+                            <th>Payout</th>
+                            <th>XP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Harvest</td>
+                            <td>Wheat/Carrot/Potato</td>
+                            <td class="price-buy">$1.00</td>
+                            <td>1.5</td>
+                        </tr>
+                        <tr>
+                            <td>Harvest</td>
+                            <td>Beetroot/Melon/Pumpkin</td>
+                            <td class="price-buy">$1.50</td>
+                            <td>2.0</td>
+                        </tr>
+                        <tr>
+                            <td>Harvest</td>
+                            <td>Nether Wart</td>
+                            <td class="price-buy">$2.00</td>
+                            <td>3.0</td>
+                        </tr>
+                        <tr>
+                            <td>Breed</td>
+                            <td>Cow/Pig/Sheep</td>
+                            <td class="price-buy">$3.00</td>
+                            <td>5.0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>⚔️ Hunter</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mob</th>
+                            <th>Payout</th>
+                            <th>XP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Zombie/Spider</td>
+                            <td class="price-buy">$2.00</td>
+                            <td>3.0</td>
+                        </tr>
+                        <tr>
+                            <td>Skeleton/Creeper</td>
+                            <td class="price-buy">$2.50-3.00</td>
+                            <td>4-5</td>
+                        </tr>
+                        <tr>
+                            <td>Enderman</td>
+                            <td class="price-buy">$5.00</td>
+                            <td>8.0</td>
+                        </tr>
+                        <tr>
+                            <td>Blaze</td>
+                            <td class="price-buy">$6.00</td>
+                            <td>10.0</td>
+                        </tr>
+                        <tr>
+                            <td>Wither Skeleton</td>
+                            <td class="price-buy">$8.00</td>
+                            <td>12.0</td>
+                        </tr>
+                        <tr>
+                            <td>Ravager</td>
+                            <td class="price-buy">$15.00</td>
+                            <td>25.0</td>
+                        </tr>
+                        <tr>
+                            <td>Warden</td>
+                            <td class="price-buy">$50.00</td>
+                            <td>100.0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="vanilla">
+            <h2>🏪 Admin Shop Prices - Vanilla Items</h2>
+            <blockquote>
+                <p>These are intentionally high "ceiling" prices. Player shops should undercut by 10-50%.</p>
+            </blockquote>
+
+            <h3>🌾 Farming & Food <span class="tier">(Common: $2-10)</span></h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy (Ceiling)</th>
+                            <th>Sell (Floor)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Wheat/Carrot/Potato</td>
+                            <td class="price-buy">$3.00</td>
+                            <td class="price-sell">$0.50</td>
+                        </tr>
+                        <tr>
+                            <td>Bread</td>
+                            <td class="price-buy">$8.00</td>
+                            <td class="price-sell">$1.50</td>
+                        </tr>
+                        <tr>
+                            <td>Cooked Steak/Porkchop</td>
+                            <td class="price-buy">$12.00</td>
+                            <td class="price-sell">$2.50</td>
+                        </tr>
+                        <tr>
+                            <td>Golden Carrot</td>
+                            <td class="price-buy">$25.00</td>
+                            <td class="price-sell">$5.00</td>
+                        </tr>
+                        <tr>
+                            <td>Golden Apple</td>
+                            <td class="price-buy">$75.00</td>
+                            <td class="price-sell">$15.00</td>
+                        </tr>
+                        <tr>
+                            <td>Enchanted Golden Apple</td>
+                            <td class="price-buy">$500.00</td>
+                            <td class="price-none">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>💎 Minerals <span class="tier">(Basic to High: $5-250)</span></h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy (Ceiling)</th>
+                            <th>Sell (Floor)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cobblestone</td>
+                            <td class="price-buy">$0.50</td>
+                            <td class="price-sell">$0.05</td>
+                        </tr>
+                        <tr>
+                            <td>Coal</td>
+                            <td class="price-buy">$3.00</td>
+                            <td class="price-sell">$0.50</td>
+                        </tr>
+                        <tr>
+                            <td>Iron Ingot</td>
+                            <td class="price-buy">$10.00</td>
+                            <td class="price-sell">$2.00</td>
+                        </tr>
+                        <tr>
+                            <td>Gold Ingot</td>
+                            <td class="price-buy">$15.00</td>
+                            <td class="price-sell">$3.00</td>
+                        </tr>
+                        <tr>
+                            <td>Diamond</td>
+                            <td class="price-buy">$50.00</td>
+                            <td class="price-sell">$10.00</td>
+                        </tr>
+                        <tr>
+                            <td>Emerald</td>
+                            <td class="price-buy">$45.00</td>
+                            <td class="price-sell">$9.00</td>
+                        </tr>
+                        <tr>
+                            <td>Netherite Scrap</td>
+                            <td class="price-buy">$75.00</td>
+                            <td class="price-sell">$15.00</td>
+                        </tr>
+                        <tr>
+                            <td>Netherite Ingot</td>
+                            <td class="price-buy">$250.00</td>
+                            <td class="price-sell">$50.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>💀 Mob Drops <span class="tier">(Basic: $2-40)</span></h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy (Ceiling)</th>
+                            <th>Sell (Floor)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rotten Flesh</td>
+                            <td class="price-buy">$1.00</td>
+                            <td class="price-sell">$0.10</td>
+                        </tr>
+                        <tr>
+                            <td>Bone/String</td>
+                            <td class="price-buy">$3.00</td>
+                            <td class="price-sell">$0.50</td>
+                        </tr>
+                        <tr>
+                            <td>Gunpowder</td>
+                            <td class="price-buy">$8.00</td>
+                            <td class="price-sell">$1.50</td>
+                        </tr>
+                        <tr>
+                            <td>Ender Pearl</td>
+                            <td class="price-buy">$20.00</td>
+                            <td class="price-sell">$4.00</td>
+                        </tr>
+                        <tr>
+                            <td>Blaze Rod</td>
+                            <td class="price-buy">$25.00</td>
+                            <td class="price-sell">$5.00</td>
+                        </tr>
+                        <tr>
+                            <td>Ghast Tear</td>
+                            <td class="price-buy">$35.00</td>
+                            <td class="price-sell">$7.00</td>
+                        </tr>
+                        <tr>
+                            <td>Nether Star</td>
+                            <td class="price-buy">$500.00</td>
+                            <td class="price-none">-</td>
+                        </tr>
+                        <tr>
+                            <td>Totem of Undying</td>
+                            <td class="price-buy">$300.00</td>
+                            <td class="price-none">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="modded">
+            <h2>🔮 Modded Item Prices (Price Ceilings)</h2>
+
+            <h3>☁️ The Aether <span class="mod-id">aether, deep_aether</span></h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy</th>
+                            <th>Sell</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Holystone</td>
+                            <td class="price-buy">$1.00</td>
+                            <td class="price-sell">$0.10</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Skyroot Log</td>
+                            <td class="price-buy">$4.00</td>
+                            <td class="price-sell">$0.75</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Ambrosium Shard</td>
+                            <td class="price-buy">$5.00</td>
+                            <td class="price-sell">$1.00</td>
+                            <td>Fuel</td>
+                        </tr>
+                        <tr>
+                            <td>Zanite Gemstone</td>
+                            <td class="price-buy">$25.00</td>
+                            <td class="price-sell">$5.00</td>
+                            <td>Mid-tier</td>
+                        </tr>
+                        <tr>
+                            <td>Gravitite Block</td>
+                            <td class="price-buy">$150.00</td>
+                            <td class="price-sell">$30.00</td>
+                            <td>High-tier</td>
+                        </tr>
+                        <tr>
+                            <td>Healing Stone</td>
+                            <td class="price-buy">$40.00</td>
+                            <td class="price-sell">$8.00</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🌲 Twilight Forest <span class="mod-id">twilightforest</span></h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy</th>
+                            <th>Sell</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ironwood Ingot</td>
+                            <td class="price-buy">$35.00</td>
+                            <td class="price-sell">$7.00</td>
+                            <td>Pre-enchanted</td>
+                        </tr>
+                        <tr>
+                            <td>Steeleaf</td>
+                            <td class="price-buy">$25.00</td>
+                            <td class="price-sell">$5.00</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Knightmetal Ingot</td>
+                            <td class="price-buy">$60.00</td>
+                            <td class="price-sell">$12.00</td>
+                            <td>Dungeon loot</td>
+                        </tr>
+                        <tr>
+                            <td>Fiery Ingot</td>
+                            <td class="price-buy">$100.00</td>
+                            <td class="price-sell">$20.00</td>
+                            <td>Hydra drops</td>
+                        </tr>
+                        <tr>
+                            <td>Naga Scale</td>
+                            <td class="price-buy">$40.00</td>
+                            <td class="price-sell">$8.00</td>
+                            <td>Boss drop</td>
+                        </tr>
+                        <tr>
+                            <td>Lamp of Cinders</td>
+                            <td class="price-buy">$250.00</td>
+                            <td class="price-none">-</td>
+                            <td>Non-sellable</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🔥 L_Ender's Cataclysm <span class="mod-id">cataclysm</span> <span class="tier">Legendary</span></h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy</th>
+                            <th>Sell</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ignitium Ingot</td>
+                            <td class="price-buy">$750.00</td>
+                            <td class="price-sell">$150.00</td>
+                            <td>Boss drop</td>
+                        </tr>
+                        <tr>
+                            <td>Witherite Ingot</td>
+                            <td class="price-buy">$600.00</td>
+                            <td class="price-sell">$120.00</td>
+                            <td>Boss drop</td>
+                        </tr>
+                        <tr>
+                            <td>Gauntlet of Bulwark</td>
+                            <td class="price-buy">$3,000.00</td>
+                            <td class="price-none">-</td>
+                            <td>Netherite Monstrosity</td>
+                        </tr>
+                        <tr>
+                            <td>Void Forge</td>
+                            <td class="price-buy">$3,500.00</td>
+                            <td class="price-none">-</td>
+                            <td>Ender Guardian</td>
+                        </tr>
+                        <tr>
+                            <td>The Incinerator</td>
+                            <td class="price-buy">$4,500.00</td>
+                            <td class="price-none">-</td>
+                            <td>Ignis</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🍖 Farmer's Delight <span class="mod-id">farmersdelight</span></h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy</th>
+                            <th>Sell</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cabbage/Tomato/Onion</td>
+                            <td class="price-buy">$4.00</td>
+                            <td class="price-sell">$0.75</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Rice</td>
+                            <td class="price-buy">$3.00</td>
+                            <td class="price-sell">$0.50</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Hamburger</td>
+                            <td class="price-buy">$25.00</td>
+                            <td class="price-sell">$5.00</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Stuffed Pumpkin</td>
+                            <td class="price-buy">$35.00</td>
+                            <td class="price-sell">$7.00</td>
+                            <td>Group food</td>
+                        </tr>
+                        <tr>
+                            <td>Honey Glazed Ham</td>
+                            <td class="price-buy">$50.00</td>
+                            <td class="price-sell">$10.00</td>
+                            <td>Group food</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🐉 Dragon Mounts <span class="mod-id">dragonmountsremastered</span> <span class="tier">Legendary</span>
+            </h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy</th>
+                            <th>Sell</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dragon Egg (any)</td>
+                            <td class="price-buy">$750.00</td>
+                            <td class="price-none">-</td>
+                            <td>Non-sellable</td>
+                        </tr>
+                        <tr>
+                            <td>Dragon Whistle</td>
+                            <td class="price-buy">$75.00</td>
+                            <td class="price-none">-</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Dragon Armor</td>
+                            <td class="price-buy">$500.00</td>
+                            <td class="price-none">-</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="utility">
+            <h2>🧭 Utility & Magic Items</h2>
+
+            <h3>🗿 Waystones <span class="mod-id">waystones</span></h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy</th>
+                            <th>Sell</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Waystone</td>
+                            <td class="price-buy">$750.00</td>
+                            <td class="price-none">-</td>
+                            <td>Major milestone</td>
+                        </tr>
+                        <tr>
+                            <td>Sharestone</td>
+                            <td class="price-buy">$450.00</td>
+                            <td class="price-none">-</td>
+                            <td>Team travel</td>
+                        </tr>
+                        <tr>
+                            <td>Warp Scroll</td>
+                            <td class="price-buy">$40.00</td>
+                            <td class="price-none">-</td>
+                            <td>Consumable</td>
+                        </tr>
+                        <tr>
+                            <td>Warp Stone</td>
+                            <td class="price-buy">$1,500.00</td>
+                            <td class="price-none">-</td>
+                            <td>Infinite use</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📦 Tom's Simple Storage <span class="mod-id">toms_storage</span></h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy</th>
+                            <th>Sell</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Inventory Connector</td>
+                            <td class="price-buy">$225.00</td>
+                            <td class="price-none">-</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Storage Terminal</td>
+                            <td class="price-buy">$450.00</td>
+                            <td class="price-none">-</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Crafting Terminal</td>
+                            <td class="price-buy">$600.00</td>
+                            <td class="price-none">-</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Wireless Terminal</td>
+                            <td class="price-buy">$1,500.00</td>
+                            <td class="price-none">-</td>
+                            <td>End-game</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🎒 Backpacked <span class="mod-id">backpacked</span></h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy</th>
+                            <th>Sell</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Backpack</td>
+                            <td class="price-buy">$150.00</td>
+                            <td class="price-none">-</td>
+                        </tr>
+                        <tr>
+                            <td>Upgraded Backpack</td>
+                            <td class="price-buy">$300.00</td>
+                            <td class="price-none">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="extended">
+            <h2>⚔️ Extended Vanilla Items</h2>
+
+            <h3>🗡️ Tools & Weapons</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy</th>
+                            <th>Sell</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Iron Sword</td>
+                            <td class="price-buy">$25.00</td>
+                            <td class="price-sell">$5.00</td>
+                        </tr>
+                        <tr>
+                            <td>Iron Pickaxe</td>
+                            <td class="price-buy">$30.00</td>
+                            <td class="price-sell">$6.00</td>
+                        </tr>
+                        <tr>
+                            <td>Diamond Sword</td>
+                            <td class="price-buy">$125.00</td>
+                            <td class="price-sell">$25.00</td>
+                        </tr>
+                        <tr>
+                            <td>Diamond Pickaxe</td>
+                            <td class="price-buy">$150.00</td>
+                            <td class="price-sell">$30.00</td>
+                        </tr>
+                        <tr>
+                            <td>Netherite Sword</td>
+                            <td class="price-buy">$375.00</td>
+                            <td class="price-sell">$75.00</td>
+                        </tr>
+                        <tr>
+                            <td>Netherite Pickaxe</td>
+                            <td class="price-buy">$400.00</td>
+                            <td class="price-sell">$80.00</td>
+                        </tr>
+                        <tr>
+                            <td>Bow</td>
+                            <td class="price-buy">$50.00</td>
+                            <td class="price-sell">$10.00</td>
+                        </tr>
+                        <tr>
+                            <td>Crossbow</td>
+                            <td class="price-buy">$75.00</td>
+                            <td class="price-sell">$15.00</td>
+                        </tr>
+                        <tr>
+                            <td>Trident</td>
+                            <td class="price-buy">$500.00</td>
+                            <td class="price-none">-</td>
+                        </tr>
+                        <tr>
+                            <td>Elytra</td>
+                            <td class="price-buy">$1,500.00</td>
+                            <td class="price-none">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🛡️ Armor</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Buy</th>
+                            <th>Sell</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Iron Set (full)</td>
+                            <td class="price-buy">$165.00</td>
+                            <td class="price-sell">$33.00</td>
+                        </tr>
+                        <tr>
+                            <td>Diamond Set (full)</td>
+                            <td class="price-buy">$825.00</td>
+                            <td class="price-sell">$165.00</td>
+                        </tr>
+                        <tr>
+                            <td>Netherite Set (full)</td>
+                            <td class="price-buy">$1,975.00</td>
+                            <td class="price-sell">$395.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📚 Enchanted Books</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Enchantment</th>
+                            <th>Buy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mending</td>
+                            <td class="price-buy">$500.00</td>
+                        </tr>
+                        <tr>
+                            <td>Fortune III</td>
+                            <td class="price-buy">$200.00</td>
+                        </tr>
+                        <tr>
+                            <td>Efficiency V</td>
+                            <td class="price-buy">$175.00</td>
+                        </tr>
+                        <tr>
+                            <td>Sharpness V</td>
+                            <td class="price-buy">$175.00</td>
+                        </tr>
+                        <tr>
+                            <td>Protection IV</td>
+                            <td class="price-buy">$150.00</td>
+                        </tr>
+                        <tr>
+                            <td>Unbreaking III</td>
+                            <td class="price-buy">$150.00</td>
+                        </tr>
+                        <tr>
+                            <td>Looting III</td>
+                            <td class="price-buy">$150.00</td>
+                        </tr>
+                        <tr>
+                            <td>Silk Touch</td>
+                            <td class="price-buy">$125.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="summary">
+            <h2>📊 Economy Flow Summary</h2>
+            <blockquote>
+                <p>These estimates assume ceiling prices. Player shops at 10-50% off will accelerate progression.</p>
+            </blockquote>
+
+            <h3>Earnings Examples (with Jobs)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Activity</th>
+                            <th>Earnings/Hour</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Casual Mining (stone/coal)</td>
+                            <td class="price-buy">$40-60</td>
+                        </tr>
+                        <tr>
+                            <td>Diamond Mining (Fortune)</td>
+                            <td class="price-buy">$100-150</td>
+                        </tr>
+                        <tr>
+                            <td>Farming (large farm)</td>
+                            <td class="price-buy">$30-50</td>
+                        </tr>
+                        <tr>
+                            <td>Mob Hunting (grinder)</td>
+                            <td class="price-buy">$60-100</td>
+                        </tr>
+                        <tr>
+                            <td>Fishing (AFK-friendly)</td>
+                            <td class="price-buy">$35-55</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Time to Afford (at Ceiling Prices)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Goal</th>
+                            <th>Est. Time</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Stack of Iron Ingots</td>
+                            <td>~1.5 hours</td>
+                            <td class="price-buy">$640</td>
+                        </tr>
+                        <tr>
+                            <td>Diamond Armor Set</td>
+                            <td>~3-4 hours</td>
+                            <td class="price-buy">~$825</td>
+                        </tr>
+                        <tr>
+                            <td>Full Netherite Set</td>
+                            <td>~6-8 hours</td>
+                            <td class="price-buy">~$1,975</td>
+                        </tr>
+                        <tr>
+                            <td>Waystone</td>
+                            <td>~8-10 hours</td>
+                            <td class="price-buy">$750</td>
+                        </tr>
+                        <tr>
+                            <td>Warp Stone (Infinite)</td>
+                            <td>~15-20 hours</td>
+                            <td class="price-buy">$1,500</td>
+                        </tr>
+                        <tr>
+                            <td>Cataclysm Weapon</td>
+                            <td>~35-50 hours</td>
+                            <td class="price-buy">$3,000-4,500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>BMC5 Economy Plan • <a href="https://vonix.network">Vonix Network</a></p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Generated for VonixCore Economy System</p>
+        </footer>
+    </div>
+</body>
+
+</html>
